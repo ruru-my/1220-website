@@ -1,0 +1,799 @@
+/* ============================================================
+   整站样式
+
+   字体：Noto Sans（西文）→ Hiragino / 苹方（中日文）→ Helvetica（兜底）
+   字号层级：全站只有一个字号 16px / 行高 20px。
+             标题不放大，只靠「加粗」和「细线」分层。
+             所有间距都是 10 / 12 / 20 / 24 / 36 这套倍数。
+   ============================================================ */
+
+/* ---- 可调的全局变量：改这几行，全站跟着变 ---- */
+:root{
+  --bg: #ffffff;          /* 页面底色 */
+  --fg: #000000;          /* 文字颜色 */
+  --link-bg: #f0f0f0;     /* 链接的浅色底块 */
+  --rule: #000000;        /* 细分隔线颜色 */
+  --gap: 24px;            /* 图片之间的间距 */
+  --pad: 24px;            /* 页面左右留白 */
+  --sidebar: 288px;       /* 首页左侧文字边栏的宽度 */
+  --label-col: 72px;      /* 「年份 / 日期」列的宽度 */
+  /* 顶栏栏间距：跟着屏幕宽度走。
+     1.25vw 在 MacBook 15"（逻辑宽 1512）上约 18.9px ≈ 4mm；
+     窄屏最小 12px，宽屏最大 24px，不会无限拉开。 */
+  --info-gap: clamp(12px, 1.25vw, 24px);
+  --font: "Noto Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans Math",
+          "PingFang SC", Helvetica, "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- 排版三件套（学自 misawa.ndc.co.jp）----
+     全站文字只由这几个值控制，改这里全站跟着变。
+     不要在个别元素上单独写 font-size / letter-spacing。 */
+  --fs:       16px;     /* 唯一字号 */
+  --lh:       24px;     /* 行高 = 字号 × 1.5，写整数避免亚像素错位 */
+  --ls:       0.045em;  /* 字间距。参照站是 0.64px/14px = 0.0457em */
+  --fw:       500;      /* 正文字重 */
+  --fw-bold:  700;      /* 标题字重 */
+  --fs-small: 12px;     /* 唯一的例外：view all→ 这类入口 */
+  --measure:  1152px;   /* 正文一行最长多宽，超过就换行，不让行长到读不动 */
+
+  /* ---- 顶部四栏的轨道 ----
+     导航栏和下面四栏共用这一套，两者才能精确对齐。
+     每个数字 = 该栏最长一行不换行所需的宽度（实测）：
+       338 = exploring WHAT MAKES A PLACE A PLACE
+       434 = HUMAN⇄STAR_観星 Lore of the Stargazers（as Lore）
+       433 = Column_Japanese Creative Studio Visit Series: EDGE
+       130 = Research paper
+     配合 justify-content: space-between，剩下的空间平均分成三个等宽间隔，
+     所以四栏之间的距离一样。文字一律左对齐。 */
+  --cols: 338px 434px 433px 130px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  font-weight: var(--fw);
+  letter-spacing: var(--ls);
+  /* palt = 日文比例字距。让「」（）、。这些标点不再留出半角空洞，
+     是日文排版最关键的一步。对西文无影响，可以放心全局开。 */
+  font-feature-settings: "palt";
+  font-kerning: normal;
+  text-align: left;          /* 一律左对齐，不做两端对齐 */
+  word-break: normal;
+  line-break: strict;        /* 日文禁则处理：、。」不会跑到行首 */
+  overflow-wrap: break-word; /* 超长英文/URL 兜底，不撑破容器 */
+  color: var(--fg);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  /* 让页脚永远贴在窗口底部 */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: space-between;
+}
+
+/* ---- 文字：全部同一个字号，只有粗细不同 ---- */
+h1, h2, h3, h4, p, ul { font-size: var(--fs); line-height: var(--lh); margin: 0; }
+h1, h2, h3, h4 { font-weight: var(--fw-bold); }
+h2, p, ul { padding: 12px 0; }      /* 上下各半行 = 段间空一行 */
+h3, h4 { padding: 0; }
+em, i { font-style: italic; }
+
+ul { list-style: none; padding-left: 0; }
+li { margin: 0; padding: 0 0 0 24px; text-indent: -24px; }
+
+blockquote { margin: 0; }
+blockquote p{
+  display: inline-block;
+  border-left: 1px solid var(--rule);
+  margin: 12px 0;
+  padding: 0 0 0 12px;
+}
+
+img{ max-width: 100%; height: auto; vertical-align: baseline; margin: 0; padding: 0; }
+
+/* ---- 链接：平时有浅色底块，鼠标划过底块消失 ---- */
+a, a:visited{ color: var(--fg); background-color: var(--link-bg); text-decoration: none; }
+a:hover, a:focus, a:active{ background-color: transparent; }
+
+/* 页头、页脚、图片、翻页箭头上的链接不要底块 */
+#site-header a, #site-footer a, .img-wrap a, .entry-turn a{ background-color: transparent; }
+
+/* ---- 细分隔线：这个设计里唯一的「装饰」 ---- */
+.rule{ border: 0; border-top: 1px solid var(--rule); margin: 0; height: 0; }
+
+/* ============================================================
+   页头 / 导航 / 页脚（由 js/site.js 统一插入，改一处全站生效）
+   ============================================================ */
+/* 导航栏：左边站名（回首页），右边其余入口。
+   放不下时整行自动换行，不会挤压或溢出。 */
+/* 导航栏和下面四栏用同一套轨道：
+   站名落在第 1 栏，其余落在第 3–4 栏并等间距分布。 */
+#site-header{
+  display: grid;
+  grid-template-columns: var(--cols);
+  justify-content: space-between;  /* 和下面四栏同一套，轨道位置才一致 */
+  column-gap: var(--info-gap);
+  align-items: baseline;
+  padding: var(--pad) var(--pad) 12px;
+  /* 固定导航栏：页面怎么滚都停在最上面 */
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg);
+}
+#site-title{ grid-column: 1; font-weight: var(--fw-bold); }
+/* 右边这组的右边缘 = 页面内容右边缘 = 顶栏 PUBLICATION 栏的右边缘
+   （顶栏那个 grid 总是铺满内容宽度，所以两者自然对齐） */
+#site-nav{
+  grid-column: 3 / 5;              /* 占 SELECTED RESEARCH&PROJECTS + PUBLICATION 两栏 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;  /* 在这段宽度里等间距分布 */
+  column-gap: 12px;
+  font-weight: var(--fw-bold);
+}
+#site-header a{ background-color: transparent; color: inherit; }
+#site-header a:hover{ color: var(--nav-hover, #e2b6ff); }
+#site-header a.u{ text-decoration: underline; text-underline-offset: 2px; }
+.nav-pair{ white-space: nowrap; }
+
+#site-menu{ margin: -12px 0 0; padding: 0; }
+#site-menu[hidden]{ display: none; }
+
+.menu-flex{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  max-width: 1024px;
+  padding: 0 12px 12px;
+}
+.menu-group{ flex: 1 1 408px; padding: 0 12px; column-count: 2; column-gap: var(--gap); }
+.menu-col{ break-inside: avoid; }
+.menu-col-years ul{ column-count: 2; column-gap: var(--gap); font-variant-numeric: tabular-nums; }
+
+#site-menu input{
+  width: 100%; font: inherit; color: var(--fg);
+  border: 0; background: transparent; outline: 0; padding: 0;
+}
+
+/* 页脚只剩左边的 © 行。下边距 = var(--pad)，
+   和右下角固定的 ← → ⇆（bottom: var(--pad)、同样 24px 行高）底边对齐。 */
+#site-footer{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 36px var(--pad) var(--pad);
+}
+
+/* ============================================================
+   正文通用
+   ============================================================ */
+/* 子页面：正文和导航栏之间空 5 行（5 × 24px）。
+   首页的顶栏信息区不需要这么多，用 .home 关掉。 */
+#site-content{ margin: 0; padding: 108px 0 0; }
+/* 页内锚点跳转时不被固定导航栏盖住 */
+[id]{ scroll-margin-top: 96px; }
+#site-content.home{ padding-top: 0; }
+
+.page-heading{ padding: 0 var(--pad); }
+.entry-title h1{ margin: 0; padding: 0; }
+
+.wide-content{ display: block; padding: 12px; }
+
+/* 作品图墙：横排、自动换行、每行底边对齐 */
+.img-wrap{
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-end;      /* 底边对齐是这个风格的关键 */
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap);
+  padding: 12px;
+  font-size: 0;               /* 去掉 inline 元素之间的空隙 */
+  line-height: 0;
+}
+.img-wrap a{ display: block; font-size: 0; line-height: 0; }
+/* 「更多图」那一组改成顶边对齐 */
+.img-wrap.align-top{ align-items: flex-start; }
+
+/* 作品页的正文：像报纸一样自动分栏 */
+.entry-txt-wrap{
+  max-width: var(--measure);   /* 行长上限，太长读不动 */
+  text-align: left;
+  margin: 0;
+  padding: 0 12px;
+  column-count: 4;
+  column-width: 320px;
+  column-gap: var(--gap);
+}
+.entry-txt-wrap h3{ break-after: avoid; }
+.entry-txt-wrap p, .entry-txt-wrap ul{ break-inside: avoid; }
+
+/* 紧跟在小标题下面的列表，上方不留空行 */
+.tight{ padding-top: 0; }
+
+/* 图片说明 / 摄影师署名 */
+.photo-credit{ padding: 0; }
+
+/* 上一件 / 下一件 / 随机 */
+/* ← → ⇆ 翻页按钮：所有二级、三级页面都固定在右下角 */
+.entry-turn{
+  position: fixed;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 100;
+  display: flex;
+  column-gap: 16px;
+  padding: 0 0 0 8px;
+  margin: 0;
+  background-color: var(--bg);
+  font-weight: var(--fw-bold);
+}
+.entry-turn a{ color: var(--fg); }
+.entry-turn a:hover{ color: #e2b6ff; }
+
+/* 相关作品 */
+#related-works{
+  line-height: 16px;
+  margin: 0 var(--pad);
+  padding: 24px 0 0;
+  border-top: 1px solid var(--rule);
+}
+#related-works .img-wrap{ padding: 12px 0; }
+
+/* ============================================================
+   首页顶部的信息区
+   四栏，但不是均分——每栏宽度跟着自己的文字走。
+   做法：flex + flex:0 0 auto，栏宽 = 该栏最长那行的宽度。
+        放不下时整栏换到下一行，而不是把文字挤窄。
+        所以任何屏幕宽度下，文字都不会被压成奇怪的换行。
+   ============================================================ */
+.info-columns{
+  display: grid;
+  /* 每栏宽度 = 该栏最长那行的宽度（内容长的栏自然就宽）。
+     空间不够时，各栏按比例收窄（文字在栏内换行），
+     而不是把某一栏整个挤到下一行。 */
+  grid-template-columns: var(--cols);
+  justify-content: space-between; /* 剩余空间平均分给三个间隔 */
+  align-items: start;            /* 顶部对齐 */
+  gap: 48px var(--info-gap);
+  padding: 84px var(--pad) 48px; /* 上边 84px + 导航栏下边距 12px = 和导航栏之间空四行 */
+}
+.info-col{ min-width: 0; }
+
+/* 栏标题：不加粗。下面空两行（2 × 20px）再接正文 */
+.info-col .info-title{
+  font-weight: var(--fw-bold);   /* 比正文粗两级 */
+  padding: 0 0 24px;        /* 标题下空一行 */
+  margin: 0;
+}
+
+/* 每栏的悬停色。改颜色改这几行就行。 */
+.info-col-about       { --hover: currentColor; }   /* 第一栏不变色 */
+.info-col-artworks    { --hover: #ff92f7; }
+.info-col-projects    { --hover: #62cc97; }
+.info-col-publication { --hover: #6174ff; }
+
+
+/* 作品名里的下划线：左右各留半个空格（一个空格约 0.28em，半个约 0.14em）。
+   HTML 里写成 <span class="us">_</span>，间距由这里给，不用手动敲空格。 */
+.us{ margin-left: 0.14em; margin-right: 0.14em; }
+
+/* 需要下划线的链接（ins / researchmap 这类账号名） */
+.info-col a.u{ text-decoration: underline; text-underline-offset: 2px; }
+
+/* 顶栏链接：平时黑字，划过去才变色 */
+.info-col a,
+.info-col a:visited{ background-color: transparent; color: inherit; }
+.info-col a:hover,
+.info-col a:focus{ background-color: transparent; color: var(--hover); }
+
+/* 顶栏里的行：一行接一行，行与行之间不额外留空 */
+.info-col p{ padding: 0; margin: 0; }
+.info-col .info-gapline{ padding-top: 24px; }    /* 和上一段之间空一行 */
+.info-lines a{ display: block; }
+
+/* 「すべて見る→」这类入口：和上面内容之间空一行，字号比正文小两级 */
+.info-col .info-more{ padding-top: 24px; }
+.more-link{ font-size: var(--fs-small); line-height: var(--lh); }  /* 行高跟正文一致，才能和别栏对齐 */
+
+/* 「年份 + 内容」两栏对齐（左列宽度自动取最长的年份） */
+.info-list{
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+}
+.info-list .label{ font-variant-numeric: tabular-nums; white-space: nowrap; }
+.info-list a{ display: contents; }
+
+/* ============================================================
+   首页下半：ARTWORK / PROJECT 两栏卡片网格
+
+   卡片结构（学自 workbyworks.studio/works）：
+       [正方形缩略图]
+       粗体标题
+       Form   as Column        ← 左列 1/3，右列 2/3
+       Place  Nezu
+       Year   2025
+   间距全部用行高的倍数：标题上 0.5 行、下 1 行，卡片之间 3 行。
+   没有任何动效。
+   ============================================================ */
+/* 全页合计两栏：左 ARTWORK，右 PROJECT。
+   【关键】两栏的卡片放在同一个 grid 里，而不是两个各自独立的列。
+   这样每一行左右两张卡片共用同一组行高：图片顶边、标题、meta 都横向对齐，
+   不会因为某张卡片标题多一行，就让整栏越往下越错位。
+   每张卡片占 3 行（图 / 标题 / meta），用 subgrid 让这 3 行在左右两栏间共享。 */
+.pair-heads,
+.pair-cards{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+.pair-heads h1{ padding: 0; }        /* 标题和下面图片用同一套列 → 左边缘自然对齐 */
+.pair-cards{
+  grid-auto-flow: row dense;         /* 右栏卡片从顶部重新排，和左栏逐行配对 */
+  align-items: start;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+/* 首页两栏之间的竖线：画在卡片区内容框的正中线上，
+   内容框从第一张图的顶边开始，所以线不会高过图片。 */
+.pair-cards.has-divider{
+  background-image: linear-gradient(var(--rule), var(--rule));
+  background-repeat: no-repeat;
+  background-size: 1px 100%;
+  background-position: 50% 0;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+.pair-cards .work-item{
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;       /* 图 / 标题 / meta 三行跨栏共享 */
+  row-gap: 0;
+  min-width: 0;
+}
+.pair-cards .col-a{ grid-column: 1; }
+.pair-cards .col-p{ grid-column: 2; }
+
+.work-item{ display: block; background-color: transparent; }
+.work-item.col-a{ --hover: #ff92f7; }
+.work-item.col-p{ --hover: #62cc97; }
+
+/* 正方形缩略图 */
+.work-item .thumb{
+  display: block;              /* span 默认是行内，不加这行 aspect-ratio 不生效 */
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #e8e8e8;
+}
+.work-item .thumb img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.work-item .title{
+  display: block;
+  font-weight: var(--fw-bold);
+  margin-top: 12px;            /* 半行 */
+  margin-bottom: 24px;         /* 一行 */
+}
+/* meta：左列标签 1/3，右列内容 2/3；下面空三行再接下一张卡片 */
+.work-item .meta{
+  display: grid;
+  grid-template-columns: 33.3333% 66.6667%;
+  align-content: start;
+  margin-bottom: 72px;
+}
+.work-item .meta .k{ padding-right: 8px; }
+.work-item:hover .title{ color: var(--hover, currentColor); }
+
+/* ============================================================
+   作品卡片页：横向长方形网格，标题压在图上
+   ============================================================ */
+.card-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--gap);
+  padding: 12px var(--pad) 24px;
+}
+.card{
+  position: relative;
+  display: block;
+  background-color: transparent;
+  aspect-ratio: 3 / 2;          /* 横向长方形 */
+  overflow: hidden;
+}
+.card img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 标题压在图上，顶部加一层浅浅的暗角保证可读 */
+.card .card-title{
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 12px;
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0));
+}
+.card:hover .card-title{ color: var(--hover, #62cc97); }
+
+/* ============================================================
+   论文表（research-paper.html）
+   字号仍是 16px，靠列宽、行距和细线分层，不缩小字号
+   ============================================================ */
+.paper-table-wrap{ padding: 0 var(--pad) 24px; overflow-x: auto; }
+
+.paper-table{
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs);
+  line-height: var(--lh);
+}
+.paper-table th,
+.paper-table td{
+  vertical-align: top;
+  padding: 12px 18px 12px 0;      /* 行内上下 12px，列间 18px */
+  border-top: 1px solid var(--rule);
+  font-weight: 500;
+}
+.paper-table thead th{ font-weight: var(--fw-bold); border-top: 0; padding-top: 0; }
+.paper-table tbody tr:last-child td{ border-bottom: 1px solid var(--rule); }
+.paper-table td:last-child, .paper-table th:last-child{ padding-right: 0; }
+
+.paper-table .col-year    { width: 64px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.paper-table .col-title   { width: 32%; }
+.paper-table .col-authors { width: 15%; }
+.paper-table .col-venue   { width: 20%; }
+.paper-table .col-abstract{ width: auto; }
+
+@media screen and (max-width: 900px){
+  /* 窄屏：表格塌成一条条的块，避免横向滚动 */
+  .paper-table, .paper-table tbody, .paper-table tr, .paper-table td{ display: block; width: auto; }
+  .paper-table thead{ display: none; }
+  .paper-table tr{ border-top: 1px solid var(--rule); padding: 12px 0; }
+  .paper-table td{ border: 0; padding: 0; }
+  .paper-table .col-title{ font-weight: 700; }
+  .paper-table .col-year{ font-weight: 700; }
+}
+
+/* ============================================================
+   清单表（exhibitions / research paper 共用）
+   整行可点：<tr> 里每个 <td> 放一个铺满的 <a>，
+   所以点这一行的任意位置都能跳转，而不只是文字上。
+   悬停时文字保持黑色，整行底色变紫。
+   ============================================================ */
+.list-table{
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.list-table th,
+.list-table td{
+  vertical-align: top;
+  border-top: 1px solid var(--rule);
+  padding: 0;
+  font-weight: var(--fw);
+}
+.list-table thead th{ font-weight: var(--fw-bold); border-top: 0; padding: 0 0 12px; }
+.list-table tbody tr:last-child td{ border-bottom: 1px solid var(--rule); }
+
+/* 每格里那个铺满的链接 */
+.list-table td > a{
+  display: block;
+  padding: 12px 18px 12px 0;
+  color: var(--fg);
+  background-color: transparent;
+}
+.list-table td:last-child > a{ padding-right: 0; }
+
+/* 悬停：整行变色，文字仍是黑的 */
+.list-table tbody tr:hover td{ background-color: var(--row-hover, #e2b6ff); }
+.list-table tbody tr:hover td > a{ color: var(--fg); background-color: transparent; }
+
+.list-table .col-date { width: 96px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list-table .col-venue{ width: 34%; }
+.list-table .col-city { width: 16%; }
+.list-table .col-works{ width: auto; }
+
+@media screen and (max-width: 900px){
+  .list-table, .list-table tbody, .list-table tr, .list-table td{ display: block; width: auto; }
+  .list-table thead{ display: none; }
+  .list-table tr{ border-top: 1px solid var(--rule); }
+  .list-table td{ border: 0; }
+  .list-table td > a{ padding: 0; }
+  .list-table tr td:first-child > a{ padding-top: 12px; }
+  .list-table tr td:last-child > a{ padding-bottom: 12px; }
+  .list-table .col-venue a{ font-weight: var(--fw-bold); }
+}
+
+/* ============================================================
+   展览详情页：左图右文（学自现行站的作品页排版）
+   ============================================================ */
+.split-entry{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding: 0 var(--pad) 48px;
+  align-items: start;
+}
+.split-figs{ min-width: 0; }
+.split-figs img{ width: 100%; height: auto; display: block; }
+.split-figs a{ display: block; background-color: transparent; }
+.split-figs a + a{ margin-top: 12px; }
+.split-text{ min-width: 0; max-width: var(--measure); }
+.split-text h2{ padding: 0 0 24px; }
+.split-text .meta-list{ padding: 0 0 24px; }
+.split-text .meta-list p{ padding: 0; }
+.split-text p + p{ padding-top: 24px; }
+
+@media screen and (max-width: 900px){
+  .split-entry{ grid-template-columns: 1fr; row-gap: 24px; }
+}
+
+/* ============================================================
+   作品 / 项目详情页：整幅分 5 栏
+   左 3 栏 = 作品图（固定宽度，竖图横图都占满这 3 栏）
+   右 2 栏 = 说明文字，顺序：英文 → 日文 → 小字 credit
+   ============================================================ */
+.entry-5col{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 0 var(--pad) 72px;
+  align-items: start;
+}
+.entry-figs{ grid-column: 1 / 4; min-width: 0; }   /* 左三栏 */
+.entry-body{ grid-column: 4 / 6; min-width: 0; }   /* 右两栏 */
+
+/* 图片一律铺满这三栏的宽度，不管原图是竖是横 */
+.entry-figs a{ display: block; background-color: transparent; }
+.entry-figs a + a{ margin-top: 12px; }
+.entry-figs img{ width: 100%; height: auto; display: block; }
+
+.entry-body h2{ padding: 0 0 24px; }
+.entry-body p{ padding: 0; }
+.entry-body p + p{ padding-top: 24px; }
+
+/* 语言分块：英文 → 日文 */
+.entry-body .lang-en{ padding-bottom: 24px; }
+.entry-body .lang-ja{ padding-bottom: 24px; }
+
+/* 最后的小字 credit / 注解 */
+.entry-body .credit{
+  font-size: var(--fs-small);
+  line-height: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+/* 标签 / 值两列对齐：左列宽度自动取最长的标签，不会和值黏在一起 */
+.entry-body .credit{
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px;
+}
+.entry-body .credit p{ display: contents; padding: 0; }
+.entry-body .credit .k{ white-space: nowrap; }
+
+/* 标题下的副标题（正式全名等） */
+.entry-body .subtitle{ padding: 0 0 24px; }
+/* 长文里的分节：大节上空两行，小节上空一行；标题紧接正文不再空行 */
+.entry-body .sec{ padding: 48px 0 0; }
+.entry-body .sub{ padding: 24px 0 0; }
+.entry-body .lang-en > .sec:first-child,
+.entry-body .lang-ja > .sec:first-child{ padding-top: 0; }
+.entry-body .sec + p, .entry-body .sub + p,
+.entry-body .sec + ul, .entry-body .sub + ul{ padding-top: 0; }
+.entry-body .sec + .sub{ padding-top: 24px; }
+.entry-body ul{ padding: 0; }
+.entry-body p + ul, .entry-body ul + p{ padding-top: 24px; }
+.entry-body .credit a{ background-color: transparent; text-decoration: underline; text-underline-offset: 2px; }
+
+@media screen and (max-width: 900px){
+  .entry-5col{ grid-template-columns: 1fr; row-gap: 24px; }
+  .entry-figs, .entry-body{ grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   dia=log：顶部说明（不分栏）+ 三栏翻转卡片
+   翻转用 CSS 3D transform，Safari / iOS 需要的 -webkit- 前缀都写上了；
+   系统开了「减少动态效果」时，改成淡入淡出，不做旋转。
+   ============================================================ */
+.dialog-page{ padding: 0 var(--pad) 72px; }
+.dialog-intro{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  padding-bottom: 72px;
+}
+/* 说明文字占三栏里的前两栏宽：不分栏，但边缘和下面卡片网格对齐 */
+.dialog-intro .intro-body{ grid-column: 1 / 3; min-width: 0; }
+.dialog-intro .intro-title{ font-weight: var(--fw-bold); padding: 0 0 24px; }
+.dialog-intro p{ padding: 0; }
+.dialog-intro p + p{ padding-top: 24px; }
+.dialog-intro .lang-en,
+.dialog-intro .lang-ja{ padding-bottom: 24px; }
+.dialog-intro .credit{
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px;
+  font-size: var(--fs-small);
+  line-height: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.dialog-intro .credit p{ display: contents; }
+.dialog-intro .credit p + p{ padding-top: 0; }
+
+.flip-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.flip-card{
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-perspective: 1400px;
+  perspective: 1400px;
+}
+/* 正方形：用 padding 撑高，比 aspect-ratio 兼容面更广 */
+.flip-card::before{ content: ""; display: block; padding-top: 100%; }
+.flip-card:focus-visible{ outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.flip-inner{
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: block;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flip-card.is-flipped .flip-inner{
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+.flip-face{
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: block;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* 正面也要显式写 3D 变换，iOS Safari 才会正确隐藏背面 */
+.flip-front{
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+  background-color: #e8e8e8;
+}
+.flip-front img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.flip-back{
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  background-color: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.flip-back .flip-title{ display: block; font-weight: var(--fw-bold); padding-bottom: 12px; }
+.flip-back .flip-text{ display: block; }
+.flip-back .flip-text + .flip-text{ padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce){
+  .flip-inner{ -webkit-transition: none; transition: none; }
+  .flip-card.is-flipped .flip-inner{ -webkit-transform: none; transform: none; }
+  .flip-back{
+    -webkit-transform: none; transform: none;
+    opacity: 0;
+    -webkit-transition: opacity 0.2s linear; transition: opacity 0.2s linear;
+  }
+  .flip-card.is-flipped .flip-back{ opacity: 1; }
+}
+
+/* 首页 ABOUT：整块可点，点任意一行都进 about.html，文字不变色 */
+.info-col .about-link{ display: block; color: inherit; background-color: transparent; }
+.info-col .about-link:hover{ color: inherit; }
+
+/* ============================================================
+   about.html：三栏
+   左栏 = 图片 + 1220 介绍；中、右栏 = 两位成员
+   每栏文字顺序：英文 → 日文 → 小字 credit（沿用详情页 .entry-body 的样式）
+   ============================================================ */
+.about-3col{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 0 var(--pad) 72px;
+  align-items: start;
+}
+.about-3col .entry-body{ grid-column: auto; }
+/* 手机 / 平板：三栏改成上下叠放。
+   必须写在上面 .about-3col 基础规则之后，否则会被基础规则覆盖。 */
+@media screen and (max-width: 900px){
+  .about-3col{ grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+}
+.about-fig{ display: block; margin: 0 0 24px; background-color: transparent; }
+.about-fig img{ width: 100%; height: auto; display: block; }
+/* 还没放图时的灰色方块（4:3），放了图就换成 <a class="about-fig"><img …></a> */
+.about-fig-empty{ width: 100%; aspect-ratio: 4 / 3; background-color: #e8e8e8; }
+
+/* 展览页正文里的小标题和外部链接 */
+.split-text h3{ padding: 24px 0 0; }
+.split-text h3 + p{ padding-top: 0; }
+.split-text .links a{ text-decoration: underline; text-underline-offset: 2px; background-color: transparent; overflow-wrap: anywhere; }
+
+/* 展览页：沿用作品页的图和文字，右栏最上方加展览信息 */
+.entry-body .ex-meta{ padding: 0 0 24px; }
+.entry-body .ex-meta p,
+.entry-body .ex-meta p + p{ padding: 0; }
+.entry-body .ex-text{ padding: 0 0 24px; }
+.entry-body .links a{ text-decoration: underline; text-underline-offset: 2px; background-color: transparent; overflow-wrap: anywhere; }
+/* 展览信息和下面的作品说明之间一条细线 */
+.entry-body .ex-sep{ border: 0; border-top: 1px solid var(--rule); height: 0; margin: 0 0 24px; }
+
+/* ============================================================
+   手机 / 窄屏
+   ============================================================ */
+/* 视口不足以让四栏都不换行时，改用可伸缩轨道（此时允许换行） */
+@media screen and (max-width: 1419px){
+  :root{ --cols: minmax(0, 1fr) minmax(0, 434px) minmax(0, 1fr) minmax(0, 130px); }
+  .info-columns, #site-header{ justify-content: normal; }
+  /* 第 3–4 栏太窄、放不下一行导航时，改占第 2–4 栏并靠右，保持单行不折断 */
+  #site-nav{ grid-column: 2 / 5; justify-content: flex-end; column-gap: var(--info-gap); }
+}
+
+@media screen and (max-width: 1000px){
+  :root{ --cols: minmax(0, 1fr) minmax(0, 1fr); }
+  #site-header{ display: flex; flex-wrap: wrap; justify-content: space-between; }
+  #site-nav{ column-gap: var(--info-gap); justify-content: flex-end; }
+  .info-columns{ padding-top: 60px; }
+}
+
+@media screen and (max-width: 620px){
+  :root{ --cols: minmax(0, 1fr); }
+  .pair-heads, .pair-cards{ column-gap: 12px; }
+  .flip-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dialog-intro .intro-body{ grid-column: 1 / -1; }
+  #site-nav{ justify-content: flex-start; }
+}
+
+@media screen and (max-width: 900px){
+
+  .card-grid{ grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+}
+
+@media screen and (max-width: 640px){
+  :root{ --gap: 12px; --pad: 12px; --label-col: 64px; }
+  .menu-group{ column-count: 1; flex-basis: 100%; }
+  .wide-content{ padding: 6px; }
+  .img-wrap{ padding: 6px; }
+  .entry-txt-wrap{ column-count: 1; padding: 0 6px; }
+}

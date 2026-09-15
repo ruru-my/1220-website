@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品名称占位</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&text=%E2%86%90%E2%86%92%E2%87%86%E2%87%84&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1789476520">
+</head>
+<body>
+
+<div class="wrap">
+  <header data-site-header></header>
+
+  <main id="site-content">
+
+    <!-- 作品页的顺序：主图组 → 文字（自动分栏）→ 更多图 → 翻页箭头 -->
+    <article class="entry-post">
+      <div class="wide-content">
+
+        <!-- ① 主图组 -->
+        <div class="img-wrap">
+          <a href="#" title="作品图占位 01"><img src="images/placeholder-01.svg" alt="作品图占位 01" width="720" height="540"></a>
+          <a href="#" title="作品图占位 02"><img src="images/placeholder-02.svg" alt="作品图占位 02" width="330" height="467"></a>
+          <a href="#" title="作品图占位 03"><img src="images/placeholder-07.svg" alt="作品图占位 03" width="1080" height="589"></a>
+        </div>
+
+        <!-- ② 文字：屏幕宽的时候自动排成 2–4 栏 -->
+        <div class="entry-txt-wrap">
+
+          <!-- 作品名 + 明细。明细每行一条，悬挂缩进 -->
+          <h3>作品名称占位</h3>
+          <ul class="tight">
+            <li>委托方或场地占位，城市占位</li>
+            <li><a href="category.html">2026</a></li>
+            <li>材料 / 工艺占位</li>
+            <li>尺寸占位 mm</li>
+          </ul>
+
+          <p>这里是作品说明的第一段占位。写这件作品是什么、为谁做的、解决了什么问题。
+             这一栏会随着窗口宽度自动分成多栏，所以段落写长一点也没关系，
+             浏览器会自己找地方断开。</p>
+
+          <p>第二段占位。可以在文字里嵌链接，比如
+             <a href="work.html">另一件相关作品</a>，
+             或者用<em>斜体</em>标出作品名。</p>
+
+          <blockquote>
+            <p>引文占位。引用别人写的评论或者展览前言时用这个样式，
+               左边会出现一条细线。</p>
+          </blockquote>
+
+          <p>第三段占位。补充材料、工艺、印刷或者展示方式的说明。</p>
+
+          <p class="photo-credit">摄影：署名占位</p>
+        </div>
+
+        <!-- ③ 更多图（顶边对齐，和主图组区分开） -->
+        <div class="img-wrap align-top">
+          <a href="#" title="细节图占位 01"><img src="images/placeholder-04.svg" alt="细节图占位 01" width="160" height="213"></a>
+          <a href="#" title="细节图占位 02"><img src="images/placeholder-05.svg" alt="细节图占位 02" width="203" height="240"></a>
+          <a href="#" title="细节图占位 03"><img src="images/placeholder-06.svg" alt="细节图占位 03" width="149" height="199"></a>
+          <a href="#" title="细节图占位 04"><img src="images/placeholder-10.svg" alt="细节图占位 04" width="102" height="161"></a>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ④ 相关作品 -->
+    <section id="related-works">
+      <div class="img-wrap align-top">
+        <a href="work.html" title="相关作品占位 01"><img src="images/placeholder-08.svg" alt="相关作品占位 01" width="180" height="254"></a>
+        <a href="work.html" title="相关作品占位 02"><img src="images/placeholder-09.svg" alt="相关作品占位 02" width="180" height="255"></a>
+        <a href="work.html" title="相关作品占位 03"><img src="images/placeholder-12.svg" alt="相关作品占位 03" width="180" height="255"></a>
+      </div>
+    </section>
+
+    <!-- ⑤ 上一件 / 下一件 / 随机 -->
+    <div class="entry-turn">
+      <div><a href="work.html" title="上一件">←</a></div>
+      <div><a href="work.html" title="下一件">→</a></div>
+      <div><a href="work.html" title="随机">⇆</a></div>
+    </div>
+
+  </main>
+</div>
+
+<footer data-site-footer></footer>
+<script src="js/site.js?v=1789476520"></script>
+</body>
+</html>
