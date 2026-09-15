@@ -238,7 +238,9 @@ meta 字段：ARTWORK 用 `Form / Place / Year`，PROJECT 用 `Role / Place / Ye
 ## 图片的组织方式
 
 **原图和网页用图分开放（2026-09-15 起）**：
-- `images/<作品文件夹>/` —— 用户放**原图**的地方。网页**不直接**加载这里的图
+- `images/<作品文件夹>/` —— 用户放**新原图**的地方。网页**不直接**加载这里的图
+- **旧原图已存档到** `/Users/lumy/Documents/1220/1220website documents/web images archive/`（2026-09-15 用户挪走的）。
+  `tools/make-web-images.py` 顶部的 `SOURCES` 会同时扫描 `images/` 和这个存档文件夹；存档挪了位置要改这里
 - `images-web/<作品文件夹>/` —— **网页实际加载的小图**，由脚本自动生成，不要手动改
   卡片 card / 翻转卡片 flip 长边 1400px，其余 2000px（比这小的不放大）；
   统一铺白底（透明 PNG 不会变黑）、转 sRGB、JPEG 质量 80
@@ -268,7 +270,25 @@ dia=log 翻转卡片的顺序是手工定的，不在自动流程里。
 python3 tools/image-table.py
 ```
 新增页面时要在脚本里的 `PAGES` 加一行（页面、项目代号、图片文件夹、显示名）。
-about 的图放 `images/About/`（还没建）。展览页不单独放图。
+about 左栏的图是 `images/About/about_01_portrait.jpg`，流水线会自动转成小图并接进 about.html
+（2026-09-16：用户曾把它直接放进 `images-web/` 根目录，about.html 又还是灰色方块，所以不显示；已挪回 `images/About/`）。
+**不要往 `images-web/` 里直接放图**，那是自动生成的。展览页不单独放图。
+
+**上传 GitHub 注意**：本地文件夹不是 git 仓库，用户是网页上传。
+网页要显示图，必须上传 `images-web/`（`images/` 原图不用传）；GitHub Pages 区分大小写，
+文件夹名、文件名、扩展名大小写要和页面里完全一致（例如 `About` ≠ `about`，`.jpg` ≠ `.JPG`）。
+本地改了图或页面后，要把改动的 html、`images-web/` 里对应的图重新上传。
+
+**`images-web/` 的文件夹名和 `images/` 不完全一样**（2026-09-16）：
+macOS 把「プ」「が」这类浊音假名拆成两个字符存（NFD），网页里写的是合成的一个字符（NFC）。
+Mac 本地两种都能打开，GitHub Pages 会当成不同名字 → 404。
+所以含浊音的文件夹在 `images-web/` 里用纯英文名，映射写在 **`tools/webnames.py`**：
+| `images/`（原图，不改） | `images-web/`（网页用） |
+|---|---|
+| `根津プロジェクト` | `nezu-project` |
+| `つながる楽しい楽市` | `tsunagaru-rakuichi` |
+以后新建含浊音 / 半浊音假名的原图文件夹，要在 `webnames.py` 里加一行，再跑 `sh tools/update-images.sh`。
+`解体祭`、`HUMAN⇄STAR LORE`、`CAFA × MAU WORKSHOP` 不受影响（没有可拆开的字符）。
 **作品 / 项目详情页的图 = 文件夹里所有 `<代号>_NN_main.jpg`，按序号排**；序号跳号没关系（按实际文件排）。
 加了新的 main 图之后，要重新接进页面（再跑 build-exhibitions 同步展览页），然后跑 image-table。
 `_of the Shitamachi_ & _sonomono museum_` 文件夹用户说不用管，命名表里已忽略。
@@ -286,6 +306,17 @@ about 的图放 `images/About/`（还没建）。展览页不单独放图。
 - `css/style.css` — 全部样式，可调变量在文件开头
 - `serve.py` — 本地预览服务器（带 no-cache）
 - `IMAGE-NAMING.md` — 图片命名规则和改名对照表
+
+## GitHub 上传用的副本（2026-09-16 发现）
+
+- 本地开发文件夹：`/Users/lumy/Documents/1220/1220website`（在这里改）
+- **上传 GitHub 用的是另一份副本**：`/Users/lumy/Documents/1220/1220-website-github`
+  - git 仓库，远端 `https://github.com/ruru-my/1220-website.git`，首次提交 `1st commit20260915`
+  - 是 09-15 21:48 从开发文件夹复制过去的，**之后开发文件夹的修改不会自动进去**
+- GitHub 上 about 图不显示的原因：副本里 `about.html` 还是灰色方块，
+  且 `about_01_portrait.jpg` 被放在 `images-web/` 根目录（页面没引用）
+- 副本 `images-web/` 里仍是 `根津プロジェクト` `つながる楽しい楽市`（NFD 编码），上 GitHub 可能 404
+- **同步副本 / git 提交 / 推送都要先问用户**（推送 = 公开发布）
 
 ## 本地预览
 
@@ -312,8 +343,9 @@ cd /Users/lumy/Documents/1220/1220website && V=$(date +%s) && sed -i '' "s|?v=[0
 - [ ] 详情页图位仍是灰色占位图（展览页展示风景、作品页主图/细部）
 - [ ] email 现在写成 `no.1220and1220[at]gmail.com`（防爬虫），是纯文本不可点
 - [x] 作品页 10 个、项目页 8 个、dia=log 说明：真实文字已全部放入（2026-09-10）
-- [ ] 首页卡片 meta 还空着 4 格：Minatomachi / HUMAN⇄STAR / Dialog 的 Year，tanzaku 的 Form
-- [ ] Tanaka 卡片 Year：用户写的是 `2024.11-2024.1`（结束早于开始），按 credit 的展期写成了 `2023.11-2024.1`，待确认
+- [ ] 首页卡片 meta 还空着 2 格：Minatomachi / HUMAN⇄STAR 的 Year
+- Dialog 卡片：Year = `2024.3~`，Form 行已删；tanzaku 卡片 Form 行已删（首页和 artworks.html 都改了）
+- [x] Tanaka 卡片 Year = `2023.11-2024.1`（用户已确认）
 - Tanaka 项目页 credit 的 Support 下面加了 Link → https://transwhite.cn/EXHIBITION
 - [x] dia=log 翻转卡片：8 张图 + 背面文字已放入
 - [x] 详情页图（2026-09-15）：9 个作品页、6 个项目页已接上文件夹里的 main 图；haisha / goshoura / tanaka 保持现状

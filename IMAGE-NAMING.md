@@ -42,11 +42,11 @@
 | 8 | HAISHA (as script) | ✅ 已就位 | `images-web/Haisha/haisha_01_card.jpg` |
 | 9 | tanzaku | ✅ 已就位 | `images-web/tanzaku/tanzaku_01_card.jpg` |
 | 10 | Dialog | ✅ 已就位 | `images-web/Dialog/dialog_01_card.jpg` |
-| 11 | 根津プロジェクト：営みの美術館 2022-2024 | ✅ 已就位 | `images-web/根津プロジェクト/nezupj_01_card.jpg` |
+| 11 | 根津プロジェクト：営みの美術館 2022-2024 | ✅ 已就位 | `images-web/nezu-project/nezupj_01_card.jpg` |
 | 12 | 解体祭 | ✅ 已就位 | `images-web/解体祭/kaitaisai_01_card.jpg` |
 | 13 | CAFA×MAU WORKSHOP 都市における知覚と体験 | ✅ 已就位 | `images-web/CAFA × MAU WORKSHOP/cafamau_01_card.jpg` |
 | 14 | Material and System: Tanaka Yoshihisa | ✅ 已就位 | `images-web/Material and System Tanaka/tanaka_01_card.jpg` |
-| 15 | DNP・武蔵美・良品計画「つながる楽しい楽市」 | ✅ 已就位 | `images-web/つながる楽しい楽市/tsunagaru_01_card.jpg` |
+| 15 | DNP・武蔵美・良品計画「つながる楽しい楽市」 | ✅ 已就位 | `images-web/tsunagaru-rakuichi/tsunagaru_01_card.jpg` |
 | 16 | Column_Japanese Creative Studio Visit Series: EDGE | ✅ 已就位 | `images-web/Column_EDGE/edge_01_card.jpg` |
 | 17 | Goshoura Art Plan | ✅ 已就位 | `images-web/Goshoura Art Plan/goshoura_01_card.jpg` |
 | 18 | Convivi Lab Visual Identity & Posters | ✅ 已就位 | `images-web/Convivi Lab/convivi_01_card.jpg` |
@@ -77,11 +77,11 @@
 
 | # | 卡片 | 状态 | 文件 |
 |---|---|---|---|
-| 1 | 根津プロジェクト：営みの美術館 2022-2024 | ✅ 已就位 | `images-web/根津プロジェクト/nezupj_01_card.jpg` |
+| 1 | 根津プロジェクト：営みの美術館 2022-2024 | ✅ 已就位 | `images-web/nezu-project/nezupj_01_card.jpg` |
 | 2 | 解体祭 | ✅ 已就位 | `images-web/解体祭/kaitaisai_01_card.jpg` |
 | 3 | CAFA×MAU WORKSHOP 都市における知覚と体験 | ✅ 已就位 | `images-web/CAFA × MAU WORKSHOP/cafamau_01_card.jpg` |
 | 4 | Material and System: Tanaka Yoshihisa | ✅ 已就位 | `images-web/Material and System Tanaka/tanaka_01_card.jpg` |
-| 5 | DNP・武蔵美・良品計画「つながる楽しい楽市」 | ✅ 已就位 | `images-web/つながる楽しい楽市/tsunagaru_01_card.jpg` |
+| 5 | DNP・武蔵美・良品計画「つながる楽しい楽市」 | ✅ 已就位 | `images-web/tsunagaru-rakuichi/tsunagaru_01_card.jpg` |
 | 6 | Column_Japanese Creative Studio Visit Series: EDGE | ✅ 已就位 | `images-web/Column_EDGE/edge_01_card.jpg` |
 | 7 | Goshoura Art Plan | ✅ 已就位 | `images-web/Goshoura Art Plan/goshoura_01_card.jpg` |
 | 8 | Convivi Lab Visual Identity & Posters | ✅ 已就位 | `images-web/Convivi Lab/convivi_01_card.jpg` |
@@ -96,7 +96,9 @@
 
 `about.html`　·　文件夹 `images/About/`
 
-（这一页没有图片）
+| 图位 | 状态 | 现在是 | 命名成 |
+|---|---|---|---|
+| 图 01 | ✅ 已就位 | `about_01_portrait.jpg` | `about_01_portrait.jpg` |
 
 ---
 
@@ -498,7 +500,7 @@
 
 | 状态 | 图位数 |
 |---|---|
-| ✅ 已就位 | 164 |
+| ✅ 已就位 | 165 |
 | ↺ 暂借卡片图 | 2 |
 | △ 原图未改名 | 0 |
 | ⬜ 占位 | 0 |
