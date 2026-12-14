@@ -571,6 +571,7 @@ a:hover, a:focus, a:active{ background-color: transparent; }
 /* 语言分块：英文 → 日文 */
 .entry-body .lang-en{ padding-bottom: 24px; }
 .entry-body .lang-ja{ padding-bottom: 24px; }
+.entry-body .lang-zh{ padding-bottom: 24px; }   /* 中文段，about 的成员简介用 */
 
 /* 最后的小字 credit / 注解 */
 .entry-body .credit{
